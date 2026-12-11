@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 5$ and every integer $k$ with $2\\le k\\le n-3$",
+      "id": "interior-range",
+      "lean_fragment": "∀ n : ℕ, 5 ≤ n → ∀ k : ℕ, 2 ≤ k → k ≤ n - 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cyclic square has entries $C(i,c)=(i+c)\\bmod n$, and $L_\\pi(i,c)=C(\\pi(i),c)$.",
+      "id": "cyclic-row-permutation",
+      "lean_fragment": "∃ (π : Equiv.Perm (Fin n)) (a b : Fin n),\n      let square (i c : Fin n) := Equiv.swap a b (π i + c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "applying exactly one transposition of two distinct symbols throughout the square?",
+      "id": "one-global-symbol-swap",
+      "lean_fragment": "∃ (π : Equiv.Perm (Fin n)) (a b : Fin n),\n      let square (i c : Fin n) := Equiv.swap a b (π i + c)\n      a < b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Sigma(L)=\\#\\{(i,c):0\\le i<n-1,\\ 0\\le c<n,\\ L(i,c)<L(i+1,c)\\}.$$",
+      "id": "column-ascent-statistic",
+      "lean_fragment": "(∑ c : Fin n, ((Finset.range n).filter fun j =>\n          ∃ h : j + 1 < n,\n            square ⟨j, Nat.lt_trans (Nat.lt_succ_self j) h⟩ c <\n              square ⟨j + 1, h⟩ c).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le e\\le n-1$, define\n$$M_\\pi(e)=\\#\\{i:0\\le i<n-1,\\ (\\pi(i+1)-\\pi(i))\\bmod n=e\\},\\qquad f_\\pi(e)=M_\\pi((n-e)\\bmod n)-M_\\pi(e).$$\nHere the residue modulo $n$ is taken in $\\{0,\\ldots,n-1\\}$. For $0\\le r\\le n-1$, set $F_\\pi(r)=\\sum_{e=1}^{r} f_\\pi(e)$, with $F_\\pi(0)=0$.",
+      "id": "transposition-gap-formula",
+      "lean_fragment": "let square (i c : Fin n) := Equiv.swap a b (π i + c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Sigma(L_\\pi)+F_\\pi(d-1)+F_\\pi(d)=kn?$$",
+      "id": "attainment-equality",
+      "lean_fragment": "(∑ c : Fin n, ((Finset.range n).filter fun j =>\n          ∃ h : j + 1 < n,\n            square ⟨j, Nat.lt_trans (Nat.lt_succ_self j) h⟩ c <\n              square ⟨j + 1, h⟩ c).card) = k * n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c5628fad3aa255caee6a94e396eed01b258cbcc",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for a row permutation and two distinct symbols for each interior multiple. It counts the strictly increasing adjacent pairs down every column after the swap and requires that their total equal the chosen multiple.",
+      "credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the question and proved the formula for the change in the total under a symbol swap. The TrureTuring construction attains the interior multiples using suitable row permutations and swapping zero with one.",
+      "motivation": "Permuting the rows of the cyclic Latin square leaves gaps at multiples of the order in the possible totals of column ascents. The question asks whether a single global swap of two distinct symbols fills every interior gap.",
+      "statement": "For every integer $n\\ge 5$ and every integer $k$ with $2\\le k\\le n-3$, do there exist a row permutation $\\pi$ of $\\{0,\\ldots,n-1\\}$ and an integer $d$ with $1\\le d\\le n-1$ such that\n$$\\Sigma(L_\\pi)+F_\\pi(d-1)+F_\\pi(d)=kn?$$\n\nEquivalently, can every such $kn$ be attained as the total column-ascent count of a cyclic Latin square after permuting its rows and then applying exactly one transposition of two distinct symbols throughout the square? Proposition Four dot Fourteen identifies $d$ with the difference between the larger and smaller swapped symbols.",
+      "title": "Can a single symbol transposition attain every interior multiple of the Latin-square order?"
+    },
+    "zh": {
+      "contribution": "形式化命题对每个内部倍数要求给出一个行排列和两个不同的符号。它在换位后的方阵中统计每列自上而下的相邻严格上升，并要求各列计数之和恰为所选倍数。",
+      "credit": "马吉德·米尔扎瓦齐里和丹尼尔·雅库比提出该问题，并证明符号换位导致的总数变化公式。TrureTuring 的构造通过选取适当的行排列并互换零与一，实现了全部内部倍数。",
+      "motivation": "只重排循环拉丁方的行时，列上升总数会漏掉阶数的倍数。原问题问的是，再对整个方阵统一互换一次两个不同的符号，能否填补所有严格处在指定区间内的缺口。",
+      "statement": "对每个整数 $n\\ge 5$ 和每个满足 $2\\le k\\le n-3$ 的整数 $k$，是否存在 $\\{0,\\ldots,n-1\\}$ 的一个行排列 $\\pi$ 和满足 $1\\le d\\le n-1$ 的整数 $d$，使得\n$$\\Sigma(L_\\pi)+F_\\pi(d-1)+F_\\pi(d)=kn?$$\n\n等价地，能否先重排循环拉丁方的行，再将全方阵中两个不同符号统一互换一次，使所得方阵的列上升总数等于任意给定的上述 $kn$？命题四点十四中，$d$ 是所换两个符号中较大者与较小者的差。",
+      "title": "一次符号换位能否实现拉丁方阶数的每一个内点倍数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232225-3580-LatinSquareInteriorMultiplesBySingleSymbolTransposition",
+  "review_scope": {
+    "boundary_cases": "Orders two, three and four have empty target sets. At order five the unique target is ten. At gap one the shorter prefix is empty, and the row count stops just before the last row.",
+    "correspondence": {
+      "conclusion": "For each such multiplier there exist a permutation of the row indices and one transposition of symbols whose resulting square has the specified total count.",
+      "correspondence": "Proposition Four dot Fourteen turns the corrected expression into the direct count in the swapped square. Each permitted gap is realized by swapping zero with that gap, and each distinct ordered pair gives a permitted gap.",
+      "definitions": "The cyclic square is indexed by residues. A row permutation chooses the shift of each row, a global transposition relabels the entries, and the ascent count uses ordinary order on adjacent entries down each column.",
+      "hypotheses": "The order is at least five and the multiplier ranges from two through the order minus three, exactly the multipliers in the source's open interval. The two ordered symbols are distinct.",
+      "reviewer": "site-review-o7eZN5DUGZ-x6v1IgAsyZadlhCviCa3wHe5Zr-Fumn0",
+      "scope": "The restricted existence question has an explicit original formulation. Remark Four dot Sixteen also states unrestricted existence and separately asks about unimodality, which is a different proposition.",
+      "source_statement": "The paragraph immediately after Proposition Four dot Fourteen on page ten of the first arXiv version asks if the corrected total ranges over every multiple of the order in the stated open interval."
+    },
+    "dependencies": "The frozen Lean statement imports Mathlib and computes the swapped square's total directly. The source equivalence uses Proposition Four dot Fourteen and the column ascent definitions. The separately pinned TrureTuring proof supplies a witness construction.",
+    "domains": "Natural orders and multipliers cover the stated positive range. Finite ordered indices model zero-based row positions, columns and symbols, with modular addition for entries and ordinary order for ascents.",
+    "nonvacuity": "There is an admissible multiplier at every order from five onward, beginning with multiplier two. The proof obligation is a concrete permutation and symbol swap at each prescribed total.",
+    "preparer": "site-publication-3c5628fad3aa255caee6a94e396eed01b258cbcc",
+    "reviewer": "site-review-o7eZN5DUGZ-x6v1IgAsyZadlhCviCa3wHe5Zr-Fumn0",
+    "source_sha256": "7f03265ef8cbf5081e4667a2f20013da11c7ae0e24ced7958496bd86263215fd",
+    "target_digest": "e5382c7356b90c844823ee71b5aa337a4bc4ab66f67166d7af82e0eff54d0680"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Madjid Mirzavaziri",
+      "Daniel Yaqubi"
+    ],
+    "locator": "Page ten of the first arXiv version of Latin Eulerian Numbers, in the paragraph immediately following Proposition Four dot Fourteen.",
+    "path": "README.md",
+    "prior_credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the question and proved the formula for the change in the ascent total under a transposition. TrureTuring supplied the construction for the interior multiples by swapping zero and one after a suitable row permutation.",
+    "revision": "3c5628fad3aa255caee6a94e396eed01b258cbcc",
+    "sha256": "7f03265ef8cbf5081e4667a2f20013da11c7ae0e24ced7958496bd86263215fd"
+  },
+  "source_digest": "7f03265ef8cbf5081e4667a2f20013da11c7ae0e24ced7958496bd86263215fd",
+  "sources": {
+    "README.md": {
+      "sha256": "7f03265ef8cbf5081e4667a2f20013da11c7ae0e24ced7958496bd86263215fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n → ∀ k : ℕ, 2 ≤ k → k ≤ n - 3 →\n    ∃ (π : Equiv.Perm (Fin n)) (a b : Fin n),\n      let square (i c : Fin n) := Equiv.swap a b (π i + c)\n      a < b ∧\n        (∑ c : Fin n, ((Finset.range n).filter fun j =>\n          ∃ h : j + 1 < n,\n            square ⟨j, Nat.lt_trans (Nat.lt_succ_self j) h⟩ c <\n              square ⟨j + 1, h⟩ c).card) = k * n\n",
+    "state": "preparing",
+    "target_digest": "e5382c7356b90c844823ee71b5aa337a4bc4ab66f67166d7af82e0eff54d0680"
+  },
+  "target_id": "proposition"
+}

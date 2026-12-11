@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders two through four have no multiple in the strict interval. At order five the permitted multiplier is two.",
+      "clause": "interior-range",
+      "conclusion": "The target covers each interior multiple individually and requires the selected square to have exactly that total.",
+      "definitions": "The paper's upper endpoint is the order times the order minus two, so the integer multiplier uniquely identifies the target total.",
+      "dependencies": "The interval conversion uses elementary integer arithmetic and the range identified in the paper's Corollary Four dot Seven.",
+      "hypotheses": "The strict lower and upper endpoints become the inclusive multiplier bounds of two and the order minus three. Both text variables are positive and fit Lean's naturals.",
+      "nonvacuity": "The first required total is ten at order five. At each larger order the multiplier two is still permitted.",
+      "quantifiers": "The order and multiplier are universally quantified in the same order as the intended coverage. Each allowed pair receives its own witnesses.",
+      "scope_and_credit": "Mirzavaziri and Yaqubi ask for these same multiples using a single swap on page ten. The unrestricted existence question in Remark Four dot Sixteen has the same numerical range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The addition wraps at the order, so boundary residues stay within the symbol set. Relabeling row positions with zero as the first index preserves adjacency.",
+      "clause": "cyclic-row-permutation",
+      "conclusion": "Before the symbol transposition, the entry in row i and column c is the cyclic square entry from row pi of i and column c.",
+      "definitions": "Addition on finite indices takes the residue modulo the order. Applying the permutation to the row input gives the source's reordered cyclic square.",
+      "dependencies": "The source introduces the cyclic square on page seven. Applying the row permutation and the symbol bijection preserves the Latin property of that square.",
+      "hypotheses": "All row indices, column indices and symbols use the same finite ordered set. The positive order ensures the required residue range.",
+      "nonvacuity": "The cyclic square exists at every required order, and translations of the finite residue set are permutations.",
+      "quantifiers": "For each order and target multiple the witness first supplies one permutation of the entire row index set.",
+      "scope_and_credit": "The cyclic family is part of the authors' explicit construction question, with the row permutation allowed to depend on the desired total.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least gap is one, realized by the first two symbols. The greatest gap is the order minus one, realized by the first and last symbols.",
+      "clause": "one-global-symbol-swap",
+      "conclusion": "The resulting square is obtained by applying exactly one global transposition of distinct symbols to the row-reordered cyclic square.",
+      "definitions": "The finite equivalence interchanges the two selected values and fixes all other values. The order of the witnesses labels the lesser symbol first.",
+      "dependencies": "Proposition Four dot Fourteen connects the transposition on entries to the change in the total. Its hypotheses are met by the reordered cyclic square and the ordered pair.",
+      "hypotheses": "Strict order enforces distinctness. Both witnesses lie in the symbol set for the chosen square.",
+      "nonvacuity": "Every required order admits a pair of distinct symbols, and each permitted gap is realized by swapping zero with the symbol at that gap.",
+      "quantifiers": "There is a single existential pair of symbols for the selected row permutation. These same symbols are used at every entry.",
+      "scope_and_credit": "The single-transposition restriction is stated in the original page-ten question. The later TrureTuring construction uses the specific pair zero and one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row lacks a successor and contributes zero, so the count reads columns from top to bottom without wraparound.",
+      "clause": "column-ascent-statistic",
+      "conclusion": "Every adjacent vertical position contributes one precisely on an ascent, so the per-column sum equals the cardinality of the pairs in the manuscript.",
+      "definitions": "A column ascent is the strict comparison of the upper and lower symbols in an adjacent pair. The filter cardinalities sum to the total.",
+      "dependencies": "Definitions Two dot One through Two dot Three supply the column ascent convention, and Definition Four dot One sums it over all columns.",
+      "hypotheses": "The successor bound puts both row indices in the square. The finite column binder supplies all and only its columns.",
+      "nonvacuity": "There are order minus one eligible row starts in each column for every allowed order. The statistic is defined for each of the constructed squares.",
+      "quantifiers": "The sum ranges over every column, and the filter ranges over row starts with a valid successor in the same column.",
+      "scope_and_credit": "The statistic belongs to Mirzavaziri and Yaqubi's paper and is applied to the square after the single symbol swap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At gap one the first prefix is the empty sum. At the largest gap both prefix arguments are within the stated range, and residue zero is well defined.",
+      "clause": "transposition-gap-formula",
+      "conclusion": "The change in the total after the swap is the sum of the prefixes ending one before the gap and at the gap. Lean evaluates the resulting square directly.",
+      "definitions": "The difference is the lower row's shift minus the upper row's shift, reduced modulo the order. The signed correction subtracts the forward count from the opposite count.",
+      "dependencies": "Proposition Four dot Five fixes the oriented cyclic differences, and Proposition Four dot Fourteen proves the gap formula for the resulting change.",
+      "hypotheses": "The permutation is of the full residue set. Distinct adjacent rows have a nonzero cyclic difference, and the ordered swap witnesses give a positive gap.",
+      "nonvacuity": "Each allowed gap is represented by a pair with smaller symbol zero, so passing from gaps to actual swaps ranges over the entire source choice.",
+      "quantifiers": "For a fixed row permutation, the paper defines its difference counts and prefix sums for all allowed residues and prefix lengths.",
+      "scope_and_credit": "The prefix formula is the authors' proved change identity. The distinct existence question asks whether its corrected total covers the entire prescribed range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order five the equation asks for precisely ten. Each endpoint excluded by the paper is also excluded by the multiplier bounds.",
+      "clause": "attainment-equality",
+      "conclusion": "The positive proposition equates the swapped square's total with the product of the chosen multiplier and order. This is the existence direction of the source question.",
+      "definitions": "The corrected total in the equation is the ascent count of the swapped square by the signed identity. The natural count equals its integer interpretation.",
+      "dependencies": "One direction takes the gap as the larger selected symbol minus the smaller. The reverse direction takes zero and the prescribed gap and applies Proposition Four dot Fourteen.",
+      "hypotheses": "The row permutation and the distinct symbols satisfy the domains of the source identity, and the multiplier is in the strict interior range.",
+      "nonvacuity": "The equality requires an actual witness square for each target, even for the first target at order five.",
+      "quantifiers": "For each allowed order and multiplier, the manuscript asks for one row permutation and one gap. Lean instead supplies the same permutation and a pair realizing the gap.",
+      "scope_and_credit": "The authors posed this restricted coverage question on page ten. The contribution uses the fixed TrureTuring construction and preserves its row permutation as a witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d24002bcdff89f10b93ce6d585d9056baf1dc57cce98a80d92ae67af8dae3006",
+  "repository": "lean4human/L4H-20261211-232225-3580-LatinSquareInteriorMultiplesBySingleSymbolTransposition",
+  "reviewer_operation": "site-review-o7eZN5DUGZ-x6v1IgAsyZadlhCviCa3wHe5Zr-Fumn0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors explicitly ask on page ten whether the change formula reaches every strictly interior multiple when the row permutation and the transposition gap may be chosen. Corollary Four dot Seven supplies the same bounds on the target multipliers, with no targets in the smaller orders. Proposition Four dot Fourteen evaluates the change produced by any pair at a given gap. Every gap is attained by an ordered symbol pair, so counting the swapped square directly preserves both witness directions. The frozen target counts each strict vertical ascent, gives the chosen total for every admissible order and multiplier, and expresses the affirmative proposition corresponding to the question.",
+  "source_digest": "7f03265ef8cbf5081e4667a2f20013da11c7ae0e24ced7958496bd86263215fd",
+  "target_id": "proposition"
+}
