@@ -24,6 +24,30 @@
           "value": "本题问的是，能否通过重排循环拉丁方的行并互换两个不同符号，使所得方阵的列上升总数达到每一个内点阶数倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders two, three and four have empty target sets. At order five the unique target is ten. At gap one the shorter prefix is empty, and the row count stops just before the last row.",
+        "correspondence": {
+          "conclusion": "For each such multiplier there exist a permutation of the row indices and one transposition of symbols whose resulting square has the specified total count.",
+          "correspondence": "Proposition Four dot Fourteen turns the corrected expression into the direct count in the swapped square. Each permitted gap is realized by swapping zero with that gap, and each distinct ordered pair gives a permitted gap.",
+          "definitions": "The cyclic square is indexed by residues. A row permutation chooses the shift of each row, a global transposition relabels the entries, and the ascent count uses ordinary order on adjacent entries down each column.",
+          "hypotheses": "The order is at least five and the multiplier ranges from two through the order minus three, exactly the multipliers in the source's open interval. The two ordered symbols are distinct.",
+          "reviewer": "site-review-o7eZN5DUGZ-x6v1IgAsyZadlhCviCa3wHe5Zr-Fumn0",
+          "scope": "The restricted existence question has an explicit original formulation. Remark Four dot Sixteen also states unrestricted existence and separately asks about unimodality, which is a different proposition.",
+          "source_statement": "The paragraph immediately after Proposition Four dot Fourteen on page ten of the first arXiv version asks if the corrected total ranges over every multiple of the order in the stated open interval."
+        },
+        "dependencies": "The frozen Lean statement imports Mathlib and computes the swapped square's total directly. The source equivalence uses Proposition Four dot Fourteen and the column ascent definitions. The separately pinned TrureTuring proof supplies a witness construction.",
+        "domains": "Natural orders and multipliers cover the stated positive range. Finite ordered indices model zero-based row positions, columns and symbols, with modular addition for entries and ordinary order for ascents.",
+        "evidence": {
+          "audit_sha256": "a3af3a98aca1f38a389f3b484c051c4db669047ea16710f7791c2302d3c184c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d24002bcdff89f10b93ce6d585d9056baf1dc57cce98a80d92ae67af8dae3006"
+        },
+        "nonvacuity": "There is an admissible multiplier at every order from five onward, beginning with multiplier two. The proof obligation is a concrete permutation and symbol swap at each prescribed total.",
+        "preparer": "site-publication-3c5628fad3aa255caee6a94e396eed01b258cbcc",
+        "reviewer": "site-review-o7eZN5DUGZ-x6v1IgAsyZadlhCviCa3wHe5Zr-Fumn0",
+        "source_sha256": "7f03265ef8cbf5081e4667a2f20013da11c7ae0e24ced7958496bd86263215fd",
+        "target_digest": "e5382c7356b90c844823ee71b5aa337a4bc4ab66f67166d7af82e0eff54d0680"
+      },
       "source": {
         "authors": [
           "Madjid Mirzavaziri",
@@ -35,7 +59,7 @@
         "revision": "3c5628fad3aa255caee6a94e396eed01b258cbcc",
         "sha256": "7f03265ef8cbf5081e4667a2f20013da11c7ae0e24ced7958496bd86263215fd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e5382c7356b90c844823ee71b5aa337a4bc4ab66f67166d7af82e0eff54d0680"
     }
   }
