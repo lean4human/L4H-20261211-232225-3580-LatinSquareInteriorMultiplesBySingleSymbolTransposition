@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-232225-3580-LatinSquareInteriorMultiplesBySingleSymbolTransposition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 5$ and every integer $k$ with $2\\le k\\le n-3$, do there exist a row permutation $\\pi$ of $\\{0,\\ldots,n-1\\}$ and an integer $d$ with $1\\le d\\le n-1$ such that\n$$\\Sigma(L_\\pi)+F_\\pi(d-1)+F_\\pi(d)=kn?$$\n\nEquivalently, can every such $kn$ be attained as the total column-ascent count of a cyclic Latin square after permuting its rows and then applying exactly one transposition of two distinct symbols throughout the square? Proposition Four dot Fourteen identifies $d$ with the difference between the larger and smaller swapped symbols.",
+          "title": "Can a single symbol transposition attain every interior multiple of the Latin-square order?",
+          "value": "The problem asks whether each interior multiple of the order can be obtained as the total number of column ascents after permuting the rows of the cyclic Latin square and interchanging two distinct symbols."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 5$ 和每个满足 $2\\le k\\le n-3$ 的整数 $k$，是否存在 $\\{0,\\ldots,n-1\\}$ 的一个行排列 $\\pi$ 和满足 $1\\le d\\le n-1$ 的整数 $d$，使得\n$$\\Sigma(L_\\pi)+F_\\pi(d-1)+F_\\pi(d)=kn?$$\n\n等价地，能否先重排循环拉丁方的行，再将全方阵中两个不同符号统一互换一次，使所得方阵的列上升总数等于任意给定的上述 $kn$？命题四点十四中，$d$ 是所换两个符号中较大者与较小者的差。",
+          "title": "一次符号换位能否实现拉丁方阶数的每一个内点倍数？",
+          "value": "本题问的是，能否通过重排循环拉丁方的行并互换两个不同符号，使所得方阵的列上升总数达到每一个内点阶数倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Madjid Mirzavaziri",
+          "Daniel Yaqubi"
+        ],
+        "locator": "Page ten of the first arXiv version of Latin Eulerian Numbers, in the paragraph immediately following Proposition Four dot Fourteen.",
+        "path": "README.md",
+        "prior_credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the question and proved the formula for the change in the ascent total under a transposition. TrureTuring supplied the construction for the interior multiples by swapping zero and one after a suitable row permutation.",
+        "revision": "3c5628fad3aa255caee6a94e396eed01b258cbcc",
+        "sha256": "7f03265ef8cbf5081e4667a2f20013da11c7ae0e24ced7958496bd86263215fd"
+      },
+      "state": "preparing",
+      "target_digest": "e5382c7356b90c844823ee71b5aa337a4bc4ab66f67166d7af82e0eff54d0680"
+    }
+  }
 }
